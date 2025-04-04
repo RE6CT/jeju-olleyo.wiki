@@ -47,6 +47,7 @@ useClickOutside([modalRef, buttonRef], setClose, isOpen);
 - **사용 방법**
 
 예시: src/app/types/schedule.type.ts
+
 plans 테이블을 가져와서 camel case로 변환해 type으로 정의하기
 ```typescript
 import { Database } from './supabase.type';
