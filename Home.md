@@ -45,8 +45,15 @@ useClickOutside([modalRef, buttonRef], setClose, isOpen);
 - **위치**: `src/lib/utils/camelize.ts`
 - **이름**: `camelize`
 - **사용 방법**
+예시: src/app/types/schedule.type.ts에서 plans 테이블을 가져와서 camel case로 변환해 type으로 정의하기
 ```typescript
-const camelizedData = data ? camelize(data) : null;
+import { Database } from './supabase.type';
+import { CamelCaseObject } from './common.type';
+
+type PlansRow = Database['public']['Tables']['plans']['Row'];
+
+// PlansRow를 CamelCase로 변환한 타입
+export type Schedule = CamelCaseObject<PlansRow>;
 ```
 api 함수 안에서 마지막에 위와 같은 방식으로 사용하시면 됩니다. `data`는 supabase 통신으로 받아온 데이터입니다.
 
