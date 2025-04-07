@@ -14,6 +14,16 @@
 프로필 이미지를 띄우는 컴포넌트를 사용할 일이 자주 있을 것 같아 추가했습니다. 내부에서는 `image` 값이 `null`일 경우 디폴트 프로필 이미지를 띄우도록 구현했고 `object-cover`, `alt` 모두 넣어놨기 때문에 이미지, 높이, 너비만 전달해주면 됩니다.
 자세한 내용은 코드 참고해주세요!
 
+### 장소 이미지 컴포넌트
+- **위치**: `src/components/commons/place-image.tsx`
+- **이름**: `PlaceImage`
+- **사용 방법**
+```tsx
+<PlaceImage image={place.image} title={place.title} />
+```
+이미지 문자열 `image`와 `alt`로 사용할 `title`을 전달해주면 됩니다. 반응형으로 구현할 일이 많을 것 같아 `width`, `height`를 받지 않고 `fill`로 지정했습니다.
+
+
 <!-- 여기에 새로운 컴포넌트를 입력해주세요! -->
 
 <br>
@@ -35,6 +45,24 @@ useClickOutside([modalRef, buttonRef], setClose, isOpen);
 
 ## 🏷️ 타입
 
+### 객체의 모든 키를 카멜 케이스로 변환하는 타입
+- **위치**: `src/types/common.type.ts`
+- **이름**: `CamelCaseObject<T>`
+- **사용 방법**
+
+예시: `plans` 테이블을 가져와서 camel case로 변환해 type으로 정의하기
+```typescript
+// src/app/types/schedule.type.ts
+
+import { Database } from './supabase.type';
+import { CamelCaseObject } from './common.type';
+
+type PlansRow = Database['public']['Tables']['plans']['Row'];
+
+// PlansRow를 CamelCase로 변환한 타입
+export type Schedule = CamelCaseObject<PlansRow>;
+```
+
 <!-- 여기에 새로운 타입을 입력해주세요! -->
 
 <br>
@@ -46,18 +74,12 @@ useClickOutside([modalRef, buttonRef], setClose, isOpen);
 - **이름**: `camelize`
 - **사용 방법**
 
-예시: src/app/types/schedule.type.ts
-
-plans 테이블을 가져와서 camel case로 변환해 type으로 정의하기
 ```typescript
-import { Database } from './supabase.type';
-import { CamelCaseObject } from './common.type';
+// ... api로 데이터를 받아오는 로직
 
-type PlansRow = Database['public']['Tables']['plans']['Row'];
-
-// PlansRow를 CamelCase로 변환한 타입
-export type Schedule = CamelCaseObject<PlansRow>;
+const camelizedData = data ? camelize(data) : null;
+return camelizedData;
 ```
-api 함수 안에서 마지막에 위와 같은 방식으로 사용하시면 됩니다. `data`는 supabase 통신으로 받아온 데이터입니다.
+`data`는 supabase 통신으로 받아온 데이터입니다.
 
 <!-- 여기에 새로운 유틸리티를 입력해주세요! -->
