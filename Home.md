@@ -39,6 +39,18 @@ useClickOutside([modalRef, buttonRef], setClose, isOpen);
 ```
 첫 번째 인자로는 '내부'로 인식할 돔 요소의 `ref`, 두 번째 인자로는 콜백 함수, 새 번째 인자로는 훅 활성화 여부(`useEffect` 내부에서 의존성 배열에 들어갈 값)를 넣으면 됩니다.
 
+### 토스트 메시지 커스텀 훅
+- **위치**: `src/lib/hooks/use-custom-toast.ts`
+- **이름**: `useCustomToast`
+- **사용 방법**
+```tsx
+const { successToast } = useCustomToast();
+
+const handleClick = () => {
+  successToast('닉네임이 변경되었습니다.');
+}
+```
+
 <!-- 여기에 새로운 훅을 입력해주세요! -->
 
 <br>
